@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Basic Calculator</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 50px; }
+    .calc { display: inline-block; border: 2px solid black; padding: 15px; background: #f2f2f2; }
+    input { width: 170px; height: 35px; font-size: 18px; text-align: right; margin-bottom: 10px; }
+    button { width: 40px; height: 40px; font-size: 16px; margin: 2px; }
+  </style>
+</head>
+<body>
+  <div class="calc">
+    <input type="text" id="res" readonly><br>
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button onclick="add('/')">/</button><br>
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button onclick="add('*')">*</button><br>
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+    <button onclick="add('-')">-</button><br>
+    <button onclick="clr()">C</button>
+    <button onclick="add('0')">0</button>
+    <button onclick="ans()">=</button>
+    <button onclick="add('+')">+</button>
+  </div>
+  <script>
+    let box = document.getElementById("res");
+    function add(v) { box.value += v; }
+    function clr() { box.value = ""; }
+    function ans() {
+      try { box.value = eval(box.value); }
+      catch { box.value = "Error"; }
+    }
+  </script>
+</body>
+</html>
